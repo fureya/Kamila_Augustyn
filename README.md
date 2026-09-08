@@ -8,6 +8,7 @@ Strona-wizytówka Kamili Augustyn — 16-krotnej Indywidualnej Mistrzyni Polski 
 - **`koncepty/`** — trzy warianty projektowe rozważane przed wyborem finalnego kierunku (`koncept-1-smash.html`, `koncept-2-flow.html`, `koncept-3-retro.html`) oraz `koncept-1-smash-kolory.html` z przełącznikiem 10 palet kolorystycznych. Zachowane jako historia procesu projektowego — nie są linkowane z finalnej strony.
 - **`artykuly/`**, **`notatki_zrodla.md`** — materiały źródłowe (biogram, wyniki sportowe, dane klubu) użyte do zbudowania treści strony.
 - **`img/`** — 9 konkretnych zdjęć faktycznie użytych na stronie (hero + galeria), skopiowanych z `zdjecia/`.
+- **`fonts/`** — krój nagłówkowy Archivo Black (licencja SIL OFL 1.1) w dwóch podzbiorach `woff2`: `latin` i `latin-ext`. Ten drugi niesie polskie znaki diakrytyczne i jest niezbędny. Font jest hostowany lokalnie, żeby strona nie wysyłała żadnych zapytań do zewnętrznych serwerów.
 - **`zdjecia/`** (lokalnie, poza repozytorium) — pełny zbiór pobranych miniatur z wyszukiwarki o niepewnej licencji, celowo wykluczony z repo (`.gitignore`) i z historii commitów. Przed podmianą zdjęć w `img/` na docelowe warto pozyskać od klubu materiały w wysokiej rozdzielczości z potwierdzoną zgodą na publikację.
 
 ## Panel administracyjny

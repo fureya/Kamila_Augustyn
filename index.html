@@ -7,17 +7,32 @@
 <meta name="description" content="Kamila Augustyn — 16-krotna Mistrzyni Polski i dwukrotna olimpijka. Treningi badmintona indywidualne i grupowe w Klubie Badmintona Garnizon w Gdańsku.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>">
 <style>
+  /* ============ KRÓJ DISPLAY ============ */
+  /* Archivo Black — SIL Open Font License 1.1. Self-hostowany w fonts/, bez zapytań do zewnętrznych
+     serwerów. Dwa podzbiory: latin-ext niesie polskie znaki diakrytyczne (ą ć ę ł ń ś ź ż). */
+  @font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;
+    src:url('fonts/archivo-black-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;
+    src:url('fonts/archivo-black-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
   /* ============ PALETY ============ */
-  body[data-theme="volt"]{   --bg:#0a0a0c; --bg2:#111116; --ink:#f4f4f0; --dim:#8a8a92; --accent:#d9ff3d; --on-accent:#0a0a0c; --border:#222228}
-  body[data-theme="ocean"]{  --bg:#071018; --bg2:#0c1926; --ink:#eef6fb; --dim:#7f93a3; --accent:#35e0ff; --on-accent:#06222b; --border:#16283a}
-  body[data-theme="ember"]{  --bg:#120e0c; --bg2:#1a1412; --ink:#f7f1ec; --dim:#9a8c83; --accent:#ff6b35; --on-accent:#1a0d05; --border:#2a201b}
-  body[data-theme="punch"]{  --bg:#14090f; --bg2:#1d0e16; --ink:#faf0f4; --dim:#a08894; --accent:#ff4f8b; --on-accent:#1d0812; --border:#2c1620}
-  body[data-theme="forest"]{ --bg:#0a120d; --bg2:#101a14; --ink:#eefaf2; --dim:#85988c; --accent:#4dffa6; --on-accent:#06180f; --border:#1b2a20}
-  body[data-theme="papier"]{ --bg:#f7f5f0; --bg2:#eeebe2; --ink:#16161c; --dim:#6d6d76; --accent:#ff5a36; --on-accent:#fff6f1; --border:#dcd8cd}
-  body[data-theme="lod"]{    --bg:#f1f4f7; --bg2:#e6ecf2; --ink:#0e2233; --dim:#64798c; --accent:#0066ff; --on-accent:#f2f7ff; --border:#d3dce4}
-  body[data-theme="oliwka"]{ --bg:#f5f2e6; --bg2:#ebe7d6; --ink:#1e2014; --dim:#767a62; --accent:#6da600; --on-accent:#f7fbe9; --border:#dcd6c2}
-  body[data-theme="lawenda"]{--bg:#f4f2fb; --bg2:#e9e6f5; --ink:#201c33; --dim:#746e8c; --accent:#6c4fff; --on-accent:#f4f1ff; --border:#d9d4ec}
-  body[data-theme="piasek"]{ --bg:#efe8dc; --bg2:#e5dccb; --ink:#26241e; --dim:#7c7466; --accent:#0e8f7e; --on-accent:#eefaf6; --border:#d6cbb8}
+  /* --accent     : wypełnienia, obramowania, tła — kontrast nietekstowy (próg 3:1)
+     --accent-ink : ten sam kolor w roli TEKSTU. W motywach jasnych przyciemniony tak, by osiągnąć
+                    ≥4.5:1 wobec --bg oraz --bg2; w ciemnych równy --accent, bo tam kontrast jest wysoki. */
+  body[data-theme="volt"]{   --bg:#0a0a0c; --bg2:#111116; --ink:#f4f4f0; --dim:#8a8a92; --accent:#d9ff3d; --accent-ink:#d9ff3d; --on-accent:#0a0a0c; --border:#222228}
+  body[data-theme="ocean"]{  --bg:#071018; --bg2:#0c1926; --ink:#eef6fb; --dim:#7f93a3; --accent:#35e0ff; --accent-ink:#35e0ff; --on-accent:#06222b; --border:#16283a}
+  body[data-theme="ember"]{  --bg:#120e0c; --bg2:#1a1412; --ink:#f7f1ec; --dim:#9a8c83; --accent:#ff6b35; --accent-ink:#ff6b35; --on-accent:#1a0d05; --border:#2a201b}
+  body[data-theme="punch"]{  --bg:#14090f; --bg2:#1d0e16; --ink:#faf0f4; --dim:#a08894; --accent:#ff4f8b; --accent-ink:#ff4f8b; --on-accent:#1d0812; --border:#2c1620}
+  body[data-theme="forest"]{ --bg:#0a120d; --bg2:#101a14; --ink:#eefaf2; --dim:#85988c; --accent:#4dffa6; --accent-ink:#4dffa6; --on-accent:#06180f; --border:#1b2a20}
+  /* --dim w motywach jasnych przyciemniony: pierwotne wartości dawały 3.4–4.3:1 na tle --bg2,
+     a to jest kolor treści kart, podpisów pod liczbami i opisów na osi czasu — czyli większości tekstu strony. */
+  body[data-theme="papier"]{ --bg:#f7f5f0; --bg2:#eeebe2; --ink:#16161c; --dim:#64646d; --accent:#ff5a36; --accent-ink:#bb360f; --on-accent:#fff6f1; --border:#dcd8cd}
+  body[data-theme="lod"]{    --bg:#f1f4f7; --bg2:#e6ecf2; --ink:#0e2233; --dim:#566a7c; --accent:#0066ff; --accent-ink:#005ce6; --on-accent:#f2f7ff; --border:#d3dce4}
+  body[data-theme="oliwka"]{ --bg:#f5f2e6; --bg2:#ebe7d6; --ink:#1e2014; --dim:#61654e; --accent:#6da600; --accent-ink:#4a7000; --on-accent:#f7fbe9; --border:#dcd6c2}
+  body[data-theme="lawenda"]{--bg:#f4f2fb; --bg2:#e9e6f5; --ink:#201c33; --dim:#656080; --accent:#6c4fff; --accent-ink:#5a3ce6; --on-accent:#f4f1ff; --border:#d9d4ec}
+  body[data-theme="piasek"]{ --bg:#efe8dc; --bg2:#e5dccb; --ink:#26241e; --dim:#605b50; --accent:#0e8f7e; --accent-ink:#0a6b5d; --on-accent:#eefaf6; --border:#d6cbb8}
 
   :root{
     --font-display:'Archivo Black','Arial Black',sans-serif;
@@ -32,7 +47,7 @@
     padding:20px 40px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border);transition:background .45s}
   nav .logo{font-family:var(--font-display);font-size:18px;letter-spacing:2px}
-  nav .logo b{color:var(--accent)}
+  nav .logo b{color:var(--accent-ink)}
   nav .links a{color:var(--ink);text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;transition:opacity .2s}
   nav .links a:hover{opacity:1}
 
@@ -58,32 +73,34 @@
   .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--bg2);transition:background .45s}
   .marquee .track{display:inline-block;animation:scrollx 22s linear infinite}
   .marquee span{font-family:var(--font-display);font-size:22px;text-transform:uppercase;letter-spacing:1px;margin:0 32px;color:var(--dim)}
-  .marquee span em{font-style:normal;color:var(--accent)}
+  .marquee span em{font-style:normal;color:var(--accent-ink)}
   @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   section{padding:110px 40px;position:relative;z-index:1;max-width:1200px;margin:0 auto}
-  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:18px}
   h2{font-family:var(--font-display);font-size:clamp(34px,5vw,64px);text-transform:uppercase;line-height:1;margin-bottom:40px}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:var(--border)}
   .stat{background:var(--bg);padding:44px 28px;transition:background .3s}
   .stat:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
-  .stat .num{font-family:var(--font-display);font-size:clamp(48px,6vw,84px);color:var(--accent);line-height:1}
+  .stat .num{font-family:var(--font-display);font-size:clamp(48px,6vw,84px);color:var(--accent-ink);line-height:1}
   .stat .lbl{margin-top:12px;color:var(--dim);font-size:14px;line-height:1.5}
 
   .timeline{position:relative;margin-top:20px}
   .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--border),var(--accent),var(--border))}
   .tl-item{padding:28px 0 28px 44px;position:relative;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
   .tl-item.vis{opacity:1;transform:none}
-  .tl-item::before{content:'';position:absolute;left:-5px;top:40px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
-  .tl-item .year{font-family:var(--font-display);font-size:30px;color:var(--accent)}
-  .tl-item h3{font-size:19px;margin:6px 0 6px}
+  /* Pierścień w kolorze tła wycina węzeł z szyny — czytelniej niż barwna poświata, której zakazuje system. */
+  .tl-item::before{content:'';position:absolute;left:-5px;top:40px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+  .tl-item .year{font-family:var(--font-display);font-size:30px;color:var(--accent-ink)}
+  .tl-item h3{font-size:20px;margin:6px 0 6px}
   .tl-item p{color:var(--dim);font-size:15px;line-height:1.6;max-width:640px}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
   .card{border:1px solid var(--border);padding:36px 28px;border-radius:4px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,background .45s;background:var(--bg2)}
   .card:hover{transform:translateY(-6px);border-color:var(--accent)}
-  .card .ico{font-size:34px;margin-bottom:18px}
+  .card .ico{margin-bottom:18px;color:var(--accent-ink);line-height:0}
+  .card .ico svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
   .card h3{font-size:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
   .card p{color:var(--dim);font-size:15px;line-height:1.65}
 
@@ -92,9 +109,9 @@
   .pricebox{border:1px solid var(--border);background:var(--bg2);border-radius:4px;padding:38px 32px;transition:background .45s}
   .pricebox h3{font-family:var(--font-display);font-size:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
   .pricebox .note{color:var(--dim);font-size:13px;margin-bottom:24px}
-  .prow{display:flex;align-items:baseline;padding:12px 0;font-size:15.5px}
+  .prow{display:flex;align-items:baseline;padding:12px 0;font-size:15px}
   .prow .dots{flex:1;border-bottom:1px dotted var(--border);margin:0 12px;transform:translateY(-4px)}
-  .prow .price{font-family:var(--font-display);color:var(--accent);font-size:17px;white-space:nowrap}
+  .prow .price{font-family:var(--font-display);color:var(--accent-ink);font-size:18px;white-space:nowrap}
 
   /* GALERIA */
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
@@ -114,7 +131,9 @@
   #lightbox .lb-close{position:absolute;top:22px;right:28px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
   #lightbox .lb-close:hover{border-color:var(--accent);color:var(--accent)}
 
-  .quote{border-left:4px solid var(--accent);padding-left:32px;font-size:clamp(20px,3vw,30px);line-height:1.4;font-weight:300;max-width:820px}
+  /* Cudzysłów: włosowa krawędź zamiast grubego paska w kolorze akcentu — gruby barwny border-left
+     na cytacie/callout jest najbardziej rozpoznawalnym sygnałem interfejsu generowanego automatycznie. */
+  .quote{border-left:1px solid var(--border);padding-left:32px;font-size:clamp(20px,3vw,30px);line-height:1.4;font-weight:300;max-width:820px}
   .quote small{display:block;margin-top:20px;color:var(--dim);font-size:14px;letter-spacing:2px;text-transform:uppercase}
 
   .contact{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:70px 50px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center;transition:background .45s}
@@ -133,7 +152,8 @@
   #gear{position:fixed;right:18px;bottom:18px;z-index:300;width:46px;height:46px;border-radius:50%;
     background:var(--bg2);border:1px solid var(--border);color:var(--dim);font-size:20px;cursor:pointer;
     display:flex;align-items:center;justify-content:center;transition:color .2s,transform .3s}
-  #gear:hover{color:var(--accent);transform:rotate(45deg)}
+  #gear:hover{color:var(--accent-ink);transform:rotate(45deg)}
+  #gear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:400;display:none;backdrop-filter:blur(3px)}
   .overlay.open{display:flex;align-items:center;justify-content:center}
@@ -156,11 +176,11 @@
   #admin.open{transform:translateX(0);box-shadow:-20px 0 60px rgba(0,0,0,.35)}
   #admin header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border)}
   #admin header h3{font-family:var(--font-display);font-size:16px;text-transform:uppercase;letter-spacing:1px}
-  #admin header h3 span{color:var(--accent)}
+  #admin header h3 span{color:var(--accent-ink)}
   #admin .close{background:none;border:none;color:var(--dim);font-size:22px;cursor:pointer}
   #admin .body{flex:1;overflow-y:auto;padding:22px 24px}
   #admin .sec{margin-bottom:34px}
-  #admin .sec>label{display:block;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-family:var(--font-display)}
+  #admin .sec>label{display:block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px;font-family:var(--font-display)}
   #admin .hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
 
   .swgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
@@ -168,7 +188,7 @@
   .sw .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);transition:transform .2s,box-shadow .2s}
   .sw:hover .dot{transform:scale(1.1)}
   .sw.active .dot{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
-  .sw .nm{font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+  .sw .nm{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
   .sw.active .nm{color:var(--ink)}
 
   .customrow{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
@@ -177,12 +197,12 @@
   .customrow input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 
   .adm-row{display:grid;grid-template-columns:1fr 92px 30px;gap:8px;margin-bottom:8px;align-items:center}
-  .adm-row input{padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:13.5px;outline:none;width:100%}
+  .adm-row input{padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:13px;outline:none;width:100%}
   .adm-row input:focus{border-color:var(--accent)}
   .adm-row .del{background:none;border:1px solid var(--border);border-radius:6px;color:var(--dim);cursor:pointer;height:100%;font-size:14px}
   .adm-row .del:hover{color:#ff5a5a;border-color:#ff5a5a}
   .addbtn{margin-top:6px;background:none;border:1px dashed var(--border);color:var(--dim);border-radius:6px;padding:10px;width:100%;cursor:pointer;font-size:13px}
-  .addbtn:hover{color:var(--accent);border-color:var(--accent)}
+  .addbtn:hover{color:var(--accent-ink);border-color:var(--accent)}
 
   .herogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .hero-thumb{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;border:2px solid var(--border);cursor:pointer;padding:0;background:var(--bg)}
@@ -190,12 +210,13 @@
   .hero-thumb:hover img{transform:scale(1.06)}
   .hero-thumb.active{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
   .uploadbtn{display:block;text-align:center;border:1px dashed var(--border);border-radius:6px;padding:12px;font-size:13px;color:var(--dim);cursor:pointer;transition:color .2s,border-color .2s}
-  .uploadbtn:hover{color:var(--accent);border-color:var(--accent)}
+  .uploadbtn:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .uploadbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 
   .pinrow{display:flex;gap:8px}
   .pinrow input{flex:1;padding:10px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);outline:none;letter-spacing:4px}
   .pinrow button{padding:10px 16px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;font-size:13px}
-  .pinrow button:hover{border-color:var(--accent);color:var(--accent)}
+  .pinrow button:hover{border-color:var(--accent);color:var(--accent-ink)}
 
   #admin footer{border-top:1px solid var(--border);padding:16px 24px;display:grid;grid-template-columns:1fr auto;gap:10px}
   #admin footer .save{background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;padding:14px;
@@ -209,12 +230,56 @@
     opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
-  @media(max-width:700px){nav .links{display:none}section{padding:70px 22px}.hero{padding:0 22px}
+  /* ============ DOSTĘPNOŚĆ ============ */
+  .skip{position:absolute;left:-9999px;top:0;z-index:700;background:var(--accent);color:var(--on-accent);
+    padding:14px 22px;font-family:var(--font-display);text-transform:uppercase;letter-spacing:1px;font-size:13px;
+    text-decoration:none;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  nav .links a:focus-visible{opacity:1}
+  .hero :focus-visible,.contact :focus-visible{outline-color:var(--on-accent)}
+
+  /* ============ PASEK KONTAKTOWY (mobile) ============ */
+  /* Poniżej 700px linki nawigacji znikają, a jedyny cel strony — kontakt — musi zostać w zasięgu kciuka. */
+  .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:300;grid-template-columns:1fr 1fr;
+    background:var(--bg2);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:16px 10px;
+    text-decoration:none;font-family:var(--font-display);text-transform:uppercase;letter-spacing:1px;font-size:13px}
+  .mbar .call{background:var(--accent);color:var(--on-accent)}
+  .mbar .mail{color:var(--accent-ink);border-left:1px solid var(--border)}
+  .mbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  @media(max-width:700px){
+    nav .links{display:none}
+    section{padding:70px 22px}
+    .hero{padding:0 22px}
+    .hero .scroll-hint{left:22px}
     /* na mobile ukrywamy pływającą ikonę admina, by nie zasłaniała treści — panel dostępny przez adres #admin */
-    #gear{display:none}}
+    #gear{display:none}
+    .mbar{display:grid}
+    body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+    footer{padding-bottom:24px}
+  }
+
+  /* ============ OGRANICZONY RUCH ============ */
+  /* Marquee, wjazdy sekcji i licznik są ozdobne — przy prefers-reduced-motion znikają,
+     a treść pozostaje w stanie końcowym (widoczna), nigdy w stanie startowym (ukryta). */
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .hero-bg img{opacity:.6;animation:none}
+    .hero h1 .line span{transform:none;animation:none}
+    .hero .sub{opacity:1;animation:none}
+    .hero .scroll-hint{animation:none}
+    .marquee .track{animation:none}
+    .reveal,.tl-item{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body data-theme="papier">
+
+<a class="skip" href="#tresc">Przejdź do treści</a>
 
 <nav>
   <div class="logo">KA<b>.</b></div>
@@ -223,6 +288,8 @@
   </div>
 </nav>
 
+<main id="tresc">
+
 <header class="hero">
   <div class="hero-bg"><img id="heroImg" src="img/kamila-hero.jpg" alt="Kamila Augustyn podczas gry na korcie badmintona" loading="eager"></div>
   <h1>
@@ -230,7 +297,7 @@
     <span class="line"><span>Augustyn</span></span>
   </h1>
   <p class="sub"><b>16-krotna Mistrzyni Polski</b> w badmintonie. Dwukrotna olimpijka — Pekin 2008 i Londyn 2012. Dziś dzieli się doświadczeniem na kortach Klubu Badmintona Garnizon w Gdańsku.</p>
-  <div class="scroll-hint">Scroll ↓</div>
+  <div class="scroll-hint">Przewiń ↓</div>
 </header>
 
 <div class="marquee"><div class="track">
@@ -267,9 +334,9 @@
   <div class="kicker">Oferta</div>
   <h2>Trenuj z mistrzynią</h2>
   <div class="cards">
-    <div class="card"><div class="ico">🎯</div><h3>Trening indywidualny</h3><p>Technika, taktyka i praca nad detalami pod okiem zawodniczki, która wygrała wszystko, co w Polsce można wygrać.</p></div>
-    <div class="card"><div class="ico">👥</div><h3>Zajęcia grupowe</h3><p>Od pierwszego kroku po grę turniejową. Grupy dla dorosłych i młodzieży na każdym poziomie zaawansowania.</p></div>
-    <div class="card"><div class="ico">🏢</div><h3>Eventy firmowe</h3><p>Turnieje i integracje na 9 kortach Garnizonu. Badminton spala ok. 400 kcal na godzinę — najlepszy team building pod dachem.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></div><h3>Trening indywidualny</h3><p>Technika, taktyka i praca nad detalami pod okiem zawodniczki, która wygrała wszystko, co w Polsce można wygrać.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.6a5.5 5.5 0 0 1 11 0"/><path d="M16.2 5.3a3.2 3.2 0 0 1 0 5.9"/><path d="M17.4 14.6a5.5 5.5 0 0 1 3.1 5"/></svg></div><h3>Zajęcia grupowe</h3><p>Od pierwszego kroku po grę turniejową. Grupy dla dorosłych i młodzieży na każdym poziomie zaawansowania.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V5.2a.7.7 0 0 1 .7-.7h7.6a.7.7 0 0 1 .7.7v15.3"/><path d="M14.5 11h3.8a.7.7 0 0 1 .7.7v8.8"/><path d="M8.3 8.2h1.2M11.2 8.2h1.2M8.3 11.6h1.2M11.2 11.6h1.2M8.3 15h1.2M11.2 15h1.2"/></svg></div><h3>Eventy firmowe</h3><p>Turnieje i integracje na 9 kortach Garnizonu. Badminton spala ok. 400 kcal na godzinę — najlepszy team building pod dachem.</p></div>
   </div>
 </section>
 
@@ -314,9 +381,9 @@
   <div class="kicker">Baza</div>
   <h2>Klub Badmintona Garnizon</h2>
   <div class="cards">
-    <div class="card"><div class="ico">📍</div><h3>Lokalizacja</h3><p>ul. Juliusza Słowackiego 7a, Gdańsk-Wrzeszcz — serce Garnizonu Kultury, dawne koszary zamienione w nowoczesną halę.</p></div>
-    <div class="card"><div class="ico">🕕</div><h3>Godziny</h3><p>Codziennie 6:00–23:30. 9 pełnowymiarowych kortów z nawierzchnią amortyzującą, strefa fitness, szatnie z prysznicami.</p></div>
-    <div class="card"><div class="ico">🚗</div><h3>Dojazd</h3><p>Serce Wrzeszcza — wygodny dojazd komunikacją miejską, parking płatny przy hali (8:00–20:00).</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.4s7-5.8 7-11.1a7 7 0 1 0-14 0c0 5.3 7 11.1 7 11.1Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></div><h3>Lokalizacja</h3><p>ul. Juliusza Słowackiego 7a, Gdańsk-Wrzeszcz — serce Garnizonu Kultury, dawne koszary zamienione w nowoczesną halę.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.1V12l3.3 2"/></svg></div><h3>Godziny</h3><p>Codziennie 6:00–23:30. 9 pełnowymiarowych kortów z nawierzchnią amortyzującą, strefa fitness, szatnie z prysznicami.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9v18.2"/><path d="M12 5.6h6.4l2 2.4-2 2.4H12z"/><path d="M12 13.3H5.6l-2 2.4 2 2.4H12z"/></svg></div><h3>Dojazd</h3><p>Serce Wrzeszcza — wygodny dojazd komunikacją miejską, parking płatny przy hali (8:00–20:00).</p></div>
   </div>
 </section>
 
@@ -335,13 +402,27 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div>© 2026 Kamila Augustyn · Klub Badmintona Garnizon</div>
   <div>badmintongarnizon.pl</div>
 </footer>
 
+<!-- Pasek kontaktowy widoczny tylko na mobile — zastępuje ukrytą tam nawigację -->
+<div class="mbar">
+  <a class="call" href="tel:+48606962559">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a13 13 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+    Zadzwoń
+  </a>
+  <a class="mail" href="mailto:info@badmintongarnizon.pl">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 6.8 8.2 6 8.2-6"/></svg>
+    Napisz
+  </a>
+</div>
+
 <!-- ============ ADMIN ============ -->
-<button id="gear" title="Panel administracyjny">⚙</button>
+<button id="gear" title="Panel administracyjny" aria-label="Panel administracyjny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.4a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a1.9 1.9 0 0 1-3.8 0V20a1.6 1.6 0 0 0-2.8-1.1l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0-1.1-2.7H4a1.9 1.9 0 0 1 0-3.8h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3h.1A1.6 1.6 0 0 0 10.9 4v-.2a1.9 1.9 0 0 1 3.8 0V4a1.6 1.6 0 0 0 2.7 1.1l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a1.9 1.9 0 0 1 0 3.8H20a1.6 1.6 0 0 0-1.4 1.1Z"/></svg></button>
 
 <div class="overlay" id="pinOverlay">
   <div id="pinBox">
@@ -363,7 +444,7 @@
     <div class="sec">
       <label>Zdjęcie w tle sekcji Hero</label>
       <div class="herogrid" id="heroGrid"></div>
-      <label class="uploadbtn" for="heroUpload">⤒ Prześlij własne zdjęcie</label>
+      <label class="uploadbtn" for="heroUpload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V4.2"/><path d="m7.6 8.6 4.4-4.4 4.4 4.4"/><path d="M4.5 15.2v3.4a1.4 1.4 0 0 0 1.4 1.4h12.2a1.4 1.4 0 0 0 1.4-1.4v-3.4"/></svg>Prześlij własne zdjęcie</label>
       <input type="file" id="heroUpload" accept="image/*" hidden>
       <div class="hint">Własne zdjęcie jest automatycznie skalowane i zapisywane w tej przeglądarce (bez wysyłania na serwer). Najlepiej sprawdzi się poziome ujęcie z dobrym oświetleniem.</div>
     </div>
@@ -409,9 +490,10 @@
 
 <div id="toast">Zapisano ✓</div>
 
-<div id="lightbox">
-  <button class="lb-close" aria-label="Zamknij">✕</button>
-  <figure><img src="" alt=""><figcaption></figcaption></figure>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
+  <button class="lb-close" aria-label="Zamknij podgląd">✕</button>
+  <!-- obrazek podglądu tworzy JS przy starcie, więc w źródle nie ma elementu bez adresu -->
+  <figure><figcaption></figcaption></figure>
 </div>
 
 <script>
@@ -476,19 +558,40 @@
   const hex2rgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]};
   const lum=h=>{const[r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
   const mix=(a,b,t)=>{const A=hex2rgb(a),B=hex2rgb(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-  const VARS=['--bg','--bg2','--ink','--dim','--accent','--on-accent','--border'];
+  const contrast=(a,b)=>{const L1=lum(a),L2=lum(b),hi=Math.max(L1,L2),lo=Math.min(L1,L2);return (hi+.05)/(lo+.05)};
+  /* Akcent w roli tekstu musi dawać ≥4.5:1 wobec tła. Przy własnych kolorach użytkownik może wybrać
+     dowolny odcień, więc przyciemniamy (lub rozjaśniamy na ciemnym tle) aż próg zostanie osiągnięty. */
+  function readableAccent(ac,bg){
+    if(contrast(ac,bg)>=4.5) return ac;
+    const target=lum(bg)<.4?'#ffffff':'#000000';
+    let last=ac;
+    for(let t=.05;t<=.95;t+=.05){last=mix(ac,target,t);if(contrast(last,bg)>=4.5)return last}
+    return last;
+  }
+  /* Przesuwa kolor w stronę `target` (zwykle --ink), aż osiągnie 4.5:1 wobec powierzchni `on`. */
+  function readableOn(c,target,on){
+    if(contrast(c,on)>=4.5) return c;
+    let last=c;
+    for(let t=.05;t<=1;t+=.05){last=mix(c,target,t);if(contrast(last,on)>=4.5)return last}
+    return last;
+  }
+  const VARS=['--bg','--bg2','--ink','--dim','--accent','--accent-ink','--on-accent','--border'];
 
   function applyTheme(){
     if(S.custom.on){
       const bg=S.custom.bg, ac=S.custom.accent, dark=lum(bg)<.4;
       const ink=dark?'#f4f4f0':'#16161c';
       const set=(k,v)=>document.body.style.setProperty(k,v);
+      const bg2=mix(bg,dark?'#ffffff':'#000000',.05);
       set('--bg',bg);
-      set('--bg2',mix(bg,dark?'#ffffff':'#000000',.05));
+      set('--bg2',bg2);
       set('--border',mix(bg,dark?'#ffffff':'#000000',.14));
       set('--ink',ink);
-      set('--dim',mix(bg,ink,.55));
+      // tekst drugorzędny dociągany do 4.5:1 wobec --bg2 (trudniejszej z dwóch powierzchni)
+      set('--dim',readableOn(mix(bg,ink,.55),ink,bg2));
       set('--accent',ac);
+      // wobec --bg2, bo to zawsze trudniejsza z dwóch powierzchni (kicker i ceny leżą właśnie na niej)
+      set('--accent-ink',readableAccent(ac,bg2));
       set('--on-accent',lum(ac)>.45?'#101014':'#f8f8f6');
     }else{
       VARS.forEach(k=>document.body.style.removeProperty(k));
@@ -646,24 +749,42 @@
   }
 
   /* ================= GALERIA / LIGHTBOX ================= */
-  const lightbox=$('lightbox'),lbImg=lightbox.querySelector('img'),lbCap=lightbox.querySelector('figcaption');
+  const lightbox=$('lightbox'),lbCap=lightbox.querySelector('figcaption');
+  const lbImg=document.createElement('img');
+  lightbox.querySelector('figure').prepend(lbImg);
+  let lbOpener=null;
   function openLightbox(btn){
+    lbOpener=btn;
     lbImg.src=btn.dataset.full;lbImg.alt=btn.querySelector('img').alt;lbCap.textContent=btn.dataset.cap||'';
     lightbox.classList.add('open');
+    lightbox.querySelector('.lb-close').focus();
   }
-  function closeLightbox(){lightbox.classList.remove('open')}
+  function closeLightbox(){
+    if(!lightbox.classList.contains('open'))return;
+    lightbox.classList.remove('open');
+    // fokus wraca na kafel, z którego otwarto podgląd — inaczej nawigacja klawiaturą zaczyna od początku strony
+    if(lbOpener){lbOpener.focus();lbOpener=null}
+  }
   document.querySelectorAll('.g-item').forEach(btn=>btn.addEventListener('click',()=>openLightbox(btn)));
   lightbox.querySelector('.lb-close').onclick=closeLightbox;
   lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
-  addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+  addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(lightbox.classList.contains('open')){closeLightbox();return}
+    if(pinOverlay.classList.contains('open')){pinOverlay.classList.remove('open');return}
+    if(admin.classList.contains('open')){admin.classList.remove('open');$('gear').focus()}
+  });
 
   /* ================= EFEKTY STRONY ================= */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.12});
   document.querySelectorAll('.reveal,.tl-item').forEach(el=>io.observe(el));
 
+  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cio=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;cio.unobserve(e.target);
-    const el=e.target,end=+el.dataset.count,t0=performance.now();
+    const el=e.target,end=+el.dataset.count;
+    if(REDUCE){el.textContent=end;return}
+    const t0=performance.now();
     (function tick(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
   }),{threshold:.6});
   document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
